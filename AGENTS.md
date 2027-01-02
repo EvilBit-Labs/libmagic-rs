@@ -602,6 +602,8 @@ After a solved, verified problem, automatically invoke the `ce-compound` skill w
 
 Write every report, summary, or handoff to the user through the `ce-noslop` skill. This applies when you are the top-level agent writing to the user, not when you are a subagent reporting to its caller. Do not apply it to code, config, verbatim quotes, or text the user asked to post as written.
 
+Both directives apply only where the named skill is installed. An agent without `ce-compound` or `ce-noslop` skips that invocation and reports to the user directly.
+
 ## Agent Rules <!-- tessl-managed -->
 
 @.tessl/RULES.md follow the [instructions](.tessl/RULES.md)
