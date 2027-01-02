@@ -265,7 +265,7 @@ There is no `From<u32> for usize` (fails on 32-bit targets). Use `as usize` for 
 
 ### 5.2 Checked Arithmetic for Offsets
 
-Buffer offset calculations must use `checked_add` to prevent overflow panics from malicious/malformed input. Always test with `usize::MAX` -- otherwise regressions go undetected.
+Moved to [CODING_STANDARDS.md](CODING_STANDARDS.md), "Arithmetic, resources, and output".
 
 ### 5.3 Float Epsilon Equality
 
@@ -393,7 +393,7 @@ When extracting public functions to new modules, verify `# Examples`, `# Argumen
 
 ### 10.2 `# Returns` and `# Security` Accuracy
 
-When refactoring docs, verify `# Returns` and `# Security` sections match actual behavior. For example, `from_utf8_lossy` never errors but docs may claim it does.
+Moved to [CODING_STANDARDS.md](CODING_STANDARDS.md), "Consistency and docs".
 
 ### 10.3 Public Enum Variant Docs
 

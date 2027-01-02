@@ -23,7 +23,6 @@ This document provides comprehensive guidelines for AI assistants working on the
 - **Bounds checking** for all buffer access using `.get()` methods
 - **Safe resource management** with RAII patterns
 - **Graceful error handling** for malformed inputs
-- **Safe string operations**: Use `strip_prefix()`/`strip_suffix()` instead of direct slicing (`&str[n..]`) to avoid UTF-8 panics
 
 ### 2. Zero-Warnings Policy
 
@@ -593,6 +592,15 @@ This project has the OSSF Best Practices passing badge. Maintain these standards
 - SECURITY.md documents vulnerability reporting with scope, safe harbor, and PGP key
 - AGENTS.md must accurately reflect implemented features (not aspirational)
 - `docs/src/release-verification.md` documents artifact signing for users
+
+## Agent Working Agreements
+
+- [CODING_STANDARDS.md](CODING_STANDARDS.md) holds the code rules no lint or CI check enforces. Read it before writing or reviewing code, and update it when a change establishes or retires a rule.
+- [REVIEW.md](REVIEW.md) holds the review policy: severity, what not to flag, and the evidence a finding needs. Read it before reviewing code, and update it when that policy changes.
+
+After a solved, verified problem, automatically invoke the `ce-compound` skill with `mode:non-interactive` at the completion checkpoint when the work corrected a wrong belief about how something behaves: an approach that failed, a review finding that exposed a real defect, or an assumption, document, or first diagnosis that turned out wrong. A naming, style, or preference change does not count. Work that went as first planned does not need it. Do not judge whether the lesson deserves a document: `ce-compound` decides whether it qualifies and what holds it (a test, a lint rule, a coding standard, or a learning), and writes nothing when nothing qualifies. Capture at the checkpoint so what it writes can ship in the PR that produced it, and only where the repository treats captured learnings as tracked, committed knowledge.
+
+Write every report, summary, or handoff to the user through the `ce-noslop` skill. This applies when you are the top-level agent writing to the user, not when you are a subagent reporting to its caller. Do not apply it to code, config, verbatim quotes, or text the user asked to post as written.
 
 ## Agent Rules <!-- tessl-managed -->
 
