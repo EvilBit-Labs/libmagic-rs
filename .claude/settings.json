@@ -1,9 +1,8 @@
 {
-    "enabledPlugins": {
-        "rust-analyzer-lsp@claude-plugins-official": true,
-        "security-guidance@claude-plugins-official": true,
-        "rust-cli-developer@geoffjay-claude-plugins": true,
-        "systems-programming@claude-code-workflows": true,
-        "ecc@ecc": true
-    }
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "rust-cli-developer@geoffjay-claude-plugins": true,
+    "systems-programming@claude-code-workflows": true,
+    "ecc@ecc": true
+  }
 }
